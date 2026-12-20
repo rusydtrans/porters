@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PT CITRA SYAKTI MAS TRANSPORTER - Sistem Logistik &amp; Resi v29</title>
+  <title>PT CITRA SYAKTI MAS TRANSPORTER - Sistem Logistik &amp; Resi v25</title>
+  <meta name="theme-color" content="#0F172A">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/logo-csm.png">
+  <link rel="apple-touch-icon" href="assets/logo-csm.png">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Font: Inter -->
@@ -271,19 +275,43 @@
     </div>
   </div>
 
+  <!-- Modal Sandi Menu Sync & WA -->
+  <div id="pengaturan-password-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center text-amber-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 id="pengaturan-modal-title" class="text-base font-extrabold text-slate-900">Akses Sync &amp; WA</h3>
+            <p id="pengaturan-modal-desc" class="text-xs text-slate-500">Masukkan sandi Admin untuk membuka pengaturan</p>
+          </div>
+        </div>
+        <button onclick="tutupModalSandiPengaturan()" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none">✕</button>
+      </div>
+      <form onsubmit="verifikasiSandiPengaturan(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi Admin</label>
+          <input type="password" id="input-sandi-pengaturan" required placeholder="••••••••" autocomplete="current-password" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="tutupModalSandiPengaturan()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
+          <button type="submit" id="btn-submit-sandi-pengaturan" class="px-5 py-2 rounded-xl text-xs font-extrabold text-slate-900 bg-amber-500 hover:bg-amber-600 transition shadow">Buka &amp; Lanjutkan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- TAMPILAN AWAL LOGIN GATE (TANPA PETUNJUK ADMIN & KATA SANDI) -->
   <div id="initial-login-gate" class="no-print fixed inset-0 z-50 bg-slate-900 flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
       <!-- Banner Visual / SVG Emblem TRANSPORTER -->
       <div class="bg-slate-800 px-6 py-7 text-center border-b-4 border-amber-500 relative">
-        <div class="mx-auto w-44 rounded-xl bg-white p-3 shadow-lg border border-slate-200">
-          <svg viewBox="0 0 260 120" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PT Citra Syakti Mas Transporter">
-            <rect x="2" y="2" width="256" height="116" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
-            <text x="130" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0F172A" letter-spacing="0.5">PT CITRA SYAKTI MAS</text>
-            <text x="130" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-size="25" font-weight="900" font-style="italic" fill="#F59E0B" letter-spacing="-0.8">TRANSPORTER</text>
-            <line x1="28" y1="82" x2="232" y2="82" stroke="#E2E8F0" stroke-width="1.5"/>
-            <text x="130" y="99" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#475569" letter-spacing="0.6">AIR CARGO • TRUCKING • SPECIAL HANDLING</text>
-          </svg>
+        <div class="mx-auto w-28 h-28 rounded-2xl bg-white p-2.5 shadow-lg border border-slate-200 flex items-center justify-center">
+          <img src="assets/logo-csm.png" alt="PT Citra Syakti Mas Transporter" class="w-full h-full object-contain">
         </div>
         <p class="text-xs text-slate-300 mt-4">Sistem Manajemen Resi, Tarif, Tagihan &amp; Tracking</p>
       </div>
@@ -395,9 +423,7 @@
       <!-- Baris Atas: Brand & Kontrol Akun -->
       <div class="flex items-center justify-between py-3 border-b border-slate-800/80">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-slate-900 shadow-inner font-black text-xl tracking-tighter">
-            T
-          </div>
+          <img src="assets/logo-csm.png" alt="Logo PT Citra Syakti Mas Transporter" class="w-10 h-10 rounded-xl bg-white p-1 object-contain shadow-inner shrink-0">
           <div>
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none">
               PT CITRA SYAKTI MAS
@@ -454,6 +480,11 @@
         <button onclick="switchTab('tab-pelanggan')" id="nav-tab-pelanggan" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           Pelanggan
+        </button>
+
+        <button onclick="switchTab('tab-pengaturan')" id="nav-tab-pengaturan" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Sync &amp; WA
         </button>
       </nav>
     </div>
@@ -788,63 +819,6 @@
             <datalist id="list-hist-pengirim"></datalist>
             <datalist id="list-hist-penerima"></datalist>
           </form>
-        </div>
-
-        <!-- Panel Konfigurasi Google Sheets (Terkunci / Permanen) -->
-        <div id="wrap-firebase-panel" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-          <div class="bg-slate-900 px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <span id="gsheet-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-              <h3 class="text-white font-bold text-sm">Sinkronisasi Cloud Google Sheets</h3>
-              <span id="gsheet-status-text" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-amber-300 font-semibold">Menghubungkan...</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="pullFromGoogleSheets(true)" class="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Tarik Data</button>
-              <button type="button" onclick="pushAllToGoogleSheets(true)" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-extrabold transition">Sync Sekarang</button>
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-950 text-emerald-300 text-[11px] font-bold border border-emerald-700">🔒 Terkunci Permanen</span>
-            </div>
-          </div>
-          <div class="p-4 space-y-3 bg-slate-50/70">
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input type="url" id="gsheet-url-input" readonly value="https://script.google.com/macros/s/AKfycbz6UOI0pQPlT0JtLgx2TAFgyPCcF-KFnNj28u-xj-OKKmM9c5b-oXfSwSmS2gA-Mah7Sw/exec" class="flex-1 rounded-xl border border-emerald-300 bg-emerald-50/60 text-emerald-900 px-3 py-2 text-xs font-mono outline-none cursor-not-allowed">
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-              <span>Tab Spreadsheet: <strong class="text-slate-700">Resi</strong>, <strong class="text-slate-700">Invoices</strong>, <strong class="text-slate-700">Tarif</strong> &amp; <strong class="text-slate-700">Pelanggan</strong>.</span>
-              <span>Otomatis <strong>Kirim &amp; Tarik Data</strong> setiap klik Simpan Resi.</span>
-            </div>
-          </div>
-        </div>
-
-
-        <!-- Panel Konfigurasi Notifikasi WhatsApp Grup Admin (Terkunci Permanen) -->
-        <div id="wrap-wa-admin-panel" class="bg-white rounded-2xl shadow-sm border border-emerald-200 overflow-hidden">
-          <div class="bg-emerald-900 px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-              <h3 class="text-white font-bold text-sm">Notifikasi WhatsApp Grup Admin (Otomatis untuk Semua Role Pelanggan)</h3>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="tesKirimWaGrupAdmin()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">Tes Kirim WA</button>
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-950 text-emerald-300 text-[11px] font-bold border border-emerald-700">🔒 Terkunci Permanen</span>
-            </div>
-          </div>
-          <div class="p-4 grid grid-cols-1 md:grid-cols-3 gap-3 bg-emerald-50/40 text-xs">
-            <div>
-              <label class="block font-bold text-slate-700 mb-1">Webhook URL (Opsional - Kirim Otomatis Tanpa Klik)</label>
-              <input type="url" id="cfg-wa-webhook" readonly value="https://script.google.com/macros/s/AKfycbyXZ2jreEyLP1cWmsdHkdGmrE389Od5efXWFGeUGdJbBsjZALKPrEFVnb_s2rx7B0KB/exec" class="w-full rounded-xl border border-emerald-300 bg-emerald-50/60 text-emerald-900 px-3 py-2 font-mono text-[11px] outline-none cursor-not-allowed">
-            </div>
-            <div>
-              <label class="block font-bold text-slate-700 mb-1">ID Grup WA Admin (untuk Webhook)</label>
-              <input type="text" id="cfg-wa-group-id" readonly value="6281213144690-1531980083@g.us" class="w-full rounded-xl border border-emerald-300 bg-emerald-50/60 text-emerald-900 px-3 py-2 font-mono text-[11px] outline-none cursor-not-allowed">
-            </div>
-            <div>
-              <label class="block font-bold text-slate-700 mb-1">No. WA Admin Fallback (Format 628xx)</label>
-              <input type="text" id="cfg-wa-fallback-no" readonly value="628118426951" class="w-full rounded-xl border border-emerald-300 bg-emerald-50/60 text-emerald-900 px-3 py-2 font-mono text-[11px] outline-none cursor-not-allowed">
-            </div>
-            <div class="md:col-span-3 text-[11px] text-slate-600">
-              Pengaturan di atas <strong>terkunci permanen</strong>. Pesan akan terkirim otomatis di belakang layar ke grup admin via Webhook URL. Jika webhook gagal/tidak merespons, sistem akan otomatis membuka <strong>WhatsApp (wa.me)</strong> ke nomor fallback admin dengan pesan detail resi siap kirim.
-            </div>
-          </div>
         </div>
 
         <!-- Daftar Resi Khusus Pelanggan (Menunggu Persetujuan / Siap Print) -->
@@ -1469,6 +1443,78 @@
       </div>
     </section>
 
+    <!-- ================================================================ -->
+    <!-- MENU 8: PENGATURAN SYNC CLOUD & NOTIFIKASI WA (DIKUNCI SANDI)    -->
+    <!-- ================================================================ -->
+    <section id="tab-pengaturan" class="no-print hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Pengaturan Sinkronisasi Cloud &amp; Notifikasi WA</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Ubah URL Google Sheets atau konfigurasi WA Grup Admin. Setiap perubahan &amp; simpan akan meminta konfirmasi sandi untuk mengunci kembali.</p>
+        </div>
+        <button type="button" onclick="kunciMenuPengaturan()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-red-600 text-amber-400 hover:text-white text-xs font-extrabold transition self-start sm:self-auto">
+          🔒 Kunci Menu
+        </button>
+      </div>
+
+      <!-- Panel Konfigurasi Google Sheets (Terkunci / Permanen) -->
+        <div id="wrap-firebase-panel" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-slate-900 px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span id="gsheet-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <h3 class="text-white font-bold text-sm">Sinkronisasi Cloud Google Sheets</h3>
+              <span id="gsheet-status-text" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-amber-300 font-semibold">Menghubungkan...</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="pullFromGoogleSheets(true)" class="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Tarik Data</button>
+              <button type="button" onclick="pushAllToGoogleSheets(true)" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-extrabold transition">Sync Sekarang</button>
+              <button type="button" onclick="simpanGsheetUrlDenganSandi()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Simpan &amp; Kunci</button>
+              <button type="button" onclick="kunciMenuPengaturan()" class="px-3 py-1 rounded-lg bg-slate-700 hover:bg-red-600 text-white text-xs font-bold transition">Kunci</button>
+            </div>
+          </div>
+          <div class="p-4 space-y-3 bg-slate-50/70">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="url" id="gsheet-url-input" value="https://script.google.com/macros/s/AKfycbz6UOI0pQPlT0JtLgx2TAFgyPCcF-KFnNj28u-xj-OKKmM9c5b-oXfSwSmS2gA-Mah7Sw/exec" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 rounded-xl border border-slate-300 bg-white text-slate-900 px-3 py-2 text-xs font-mono outline-none focus:ring-2 focus:ring-amber-500">
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+              <span>Tab Spreadsheet: <strong class="text-slate-700">Resi</strong>, <strong class="text-slate-700">Invoices</strong>, <strong class="text-slate-700">Tarif</strong> &amp; <strong class="text-slate-700">Pelanggan</strong>.</span>
+              <span>Otomatis <strong>Kirim &amp; Tarik Data</strong> setiap klik Simpan Resi.</span>
+            </div>
+          </div>
+        </div>
+
+      <!-- Panel Konfigurasi Notifikasi WhatsApp Grup Admin (Tersimpan Otomatis) -->
+        <div id="wrap-wa-admin-panel" class="bg-white rounded-2xl shadow-sm border border-emerald-200 overflow-hidden">
+          <div class="bg-emerald-900 px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <h3 class="text-white font-bold text-sm">Notifikasi WhatsApp Grup Admin (Otomatis untuk Semua Role Pelanggan)</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="simpanKonfigWaAdmin()" class="px-3.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-extrabold transition">Simpan Pengaturan WA</button>
+              <button type="button" onclick="tesKirimWaGrupAdmin()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">Tes Kirim WA</button>
+            </div>
+          </div>
+          <div class="p-4 grid grid-cols-1 md:grid-cols-3 gap-3 bg-emerald-50/40 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Webhook URL (Opsional - Kirim Otomatis Tanpa Klik)</label>
+              <input type="url" id="cfg-wa-webhook" placeholder="https://script.google.com/... atau URL Gateway WA" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-white font-mono text-[11px] outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">ID Grup WA Admin (untuk Webhook)</label>
+              <input type="text" id="cfg-wa-group-id" placeholder="Contoh: 1203630XXXXXXXXXX@g.us" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-white font-mono text-[11px] outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">No. WA Admin Fallback (Format 628xx)</label>
+              <input type="text" id="cfg-wa-fallback-no" placeholder="Contoh: 6281234567890" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-white font-mono text-[11px] outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+            <div class="md:col-span-3 text-[11px] text-slate-600">
+              Jika <strong>Webhook URL</strong> diisi (misal Fonnte / Wablas / WAHA / Apps Script), pesan akan terkirim otomatis di belakang layar ke grup admin. Jika kosong, sistem akan otomatis membuka <strong>WhatsApp (wa.me)</strong> ke nomor fallback admin dengan pesan detail resi siap kirim.
+            </div>
+          </div>
+        </div>
+    </section>
+
   </main>
 
   <script>
@@ -1772,6 +1818,87 @@
     let pendingDeleteNoResi = '';
     let paketItems = [{ p: '', l: '', t: '', berat: '' }];
     let isTagihanUnlocked = false;
+    let isPengaturanUnlocked = false;
+    let pendingPengaturanAction = null;
+
+    function bukaModalSandiPengaturan(actionType = 'open') {
+      pendingPengaturanAction = actionType;
+      const titleEl = document.getElementById('pengaturan-modal-title');
+      const descEl = document.getElementById('pengaturan-modal-desc');
+      const btnEl = document.getElementById('btn-submit-sandi-pengaturan');
+      if (actionType === 'save_gsheet' || actionType === 'save_wa') {
+        if (titleEl) titleEl.textContent = 'Konfirmasi Sandi & Kunci';
+        if (descEl) descEl.textContent = 'Masukkan sandi Admin untuk menyimpan perubahan dan mengunci kembali.';
+        if (btnEl) btnEl.textContent = 'Simpan & Kunci';
+      } else {
+        if (titleEl) titleEl.textContent = 'Akses Sync & WA';
+        if (descEl) descEl.textContent = 'Masukkan sandi Admin untuk membuka pengaturan';
+        if (btnEl) btnEl.textContent = 'Buka & Lanjutkan';
+      }
+      document.getElementById('input-sandi-pengaturan').value = '';
+      document.getElementById('pengaturan-password-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('input-sandi-pengaturan').focus(), 50);
+    }
+
+    function tutupModalSandiPengaturan() {
+      pendingPengaturanAction = null;
+      document.getElementById('pengaturan-password-modal').classList.add('hidden');
+    }
+
+    function verifikasiSandiPengaturan(event) {
+      event.preventDefault();
+      const val = document.getElementById('input-sandi-pengaturan').value;
+      const pws = getPasswords();
+      if (val !== pws.admin) {
+        showToast('Kata sandi salah. Akses ditolak.', 'error');
+        return;
+      }
+      const action = pendingPengaturanAction;
+      tutupModalSandiPengaturan();
+
+      if (action === 'save_gsheet') {
+        const rawUrl = (document.getElementById('gsheet-url-input')?.value || '').trim();
+        if (!rawUrl) {
+          showToast('URL Google Sheets tidak boleh kosong.', 'error');
+          return;
+        }
+        gsheetApiUrl = rawUrl;
+        localStorage.setItem(GSHEET_URL_KEY, rawUrl);
+        isPengaturanUnlocked = false;
+        showToast('URL Google Sheets disimpan & dikunci kembali!');
+        pullFromGoogleSheets(true);
+        switchTab('tab-dashboard');
+        return;
+      }
+
+      if (action === 'save_wa') {
+        const cfg = {
+          webhookUrl: (document.getElementById('cfg-wa-webhook')?.value || '').trim(),
+          adminGroupId: (document.getElementById('cfg-wa-group-id')?.value || '').trim(),
+          fallbackAdminNo: (document.getElementById('cfg-wa-fallback-no')?.value || '').trim().replace(/\D/g, '')
+        };
+        try { localStorage.setItem(WA_GROUP_CONFIG_KEY, JSON.stringify(cfg)); } catch (e) {}
+        isPengaturanUnlocked = false;
+        showToast('Pengaturan WA disimpan & dikunci kembali!');
+        switchTab('tab-dashboard');
+        return;
+      }
+
+      isPengaturanUnlocked = true;
+      showToast('Akses Sync & WA terbuka.');
+      switchTab('tab-pengaturan');
+    }
+
+    function kunciMenuPengaturan() {
+      isPengaturanUnlocked = false;
+      showToast('Menu Sync & WA dikunci kembali.', 'info');
+      switchTab('tab-dashboard');
+    }
+
+    function simpanGsheetUrlDenganSandi() {
+      bukaModalSandiPengaturan('save_gsheet');
+    }
+
     let currentCetakView = 'a4';
     let currentResiTarif = { id: '', rate: 0, minKg: 1, total: 0 };
 
@@ -2031,8 +2158,12 @@
         bukaModalSandiTagihan();
         return;
       }
+      if (tabId === 'tab-pengaturan' && !isPengaturanUnlocked) {
+        bukaModalSandiPengaturan('open');
+        return;
+      }
 
-      const tabs = ['tab-dashboard', 'tab-input-db', 'tab-tarif', 'tab-tagihan', 'tab-tracking', 'tab-rekapan', 'tab-pelanggan'];
+      const tabs = ['tab-dashboard', 'tab-input-db', 'tab-tarif', 'tab-tagihan', 'tab-tracking', 'tab-rekapan', 'tab-pelanggan', 'tab-pengaturan'];
       tabs.forEach(id => {
         document.getElementById(id).classList.add('hidden');
         const btn = document.getElementById('nav-' + id);
@@ -2069,6 +2200,7 @@
       if (tabId === 'tab-tracking') renderTrackingResult();
       if (tabId === 'tab-rekapan') renderRekapanBulanan();
       if (tabId === 'tab-pelanggan') renderPelangganTable();
+      if (tabId === 'tab-pengaturan') { muatKonfigWaAdminKeUI(); const inp = document.getElementById('gsheet-url-input'); if (inp) inp.value = gsheetApiUrl; }
     }
 
     function switchInputDbSubtab(mode) {
@@ -2155,6 +2287,7 @@
 
     function kunciMenuTagihan() {
       isTagihanUnlocked = false;
+      isPengaturanUnlocked = false;
       showToast('Menu Tagihan dikunci kembali.', 'info');
       switchTab('tab-dashboard');
     }
@@ -2216,35 +2349,34 @@
 
 
     // =========================================================================
-    // NOTIFIKASI WHATSAPP OTOMATIS KE GRUP INTERNAL ADMIN (TERKUNCI PERMANEN)
+    // NOTIFIKASI WHATSAPP OTOMATIS KE GRUP INTERNAL ADMIN (KHUSUS PELANGGAN)
     // =========================================================================
     const WA_GROUP_CONFIG_KEY = 'csm_transporter_wa_group_cfg_v1';
-    const LOCKED_WA_CONFIG = {
-      webhookUrl: 'https://script.google.com/macros/s/AKfycbyXZ2jreEyLP1cWmsdHkdGmrE389Od5efXWFGeUGdJbBsjZALKPrEFVnb_s2rx7B0KB/exec',
-      adminGroupId: '6281213144690-1531980083@g.us',
-      fallbackAdminNo: '628118426951'
-    };
 
     function getWaGroupConfig() {
-      return { ...LOCKED_WA_CONFIG };
+      try {
+        const raw = localStorage.getItem(WA_GROUP_CONFIG_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        webhookUrl: 'https://script.google.com/macros/s/AKfycbxzYIb07cEi6RueBEr_3mVrskosJQBXtvee3LABgwW74HPCd-AtYs7riYXJH3oLyrDUPw/exec',
+        adminGroupId: '6281213144690-1531980083@g.us',
+        fallbackAdminNo: '6281213144690'
+      };
     }
 
     function muatKonfigWaAdminKeUI() {
       const cfg = getWaGroupConfig();
-      try {
-        localStorage.setItem(WA_GROUP_CONFIG_KEY, JSON.stringify(cfg));
-      } catch (e) {}
       const wh = document.getElementById('cfg-wa-webhook');
       const gid = document.getElementById('cfg-wa-group-id');
       const fb = document.getElementById('cfg-wa-fallback-no');
-      if (wh) wh.value = cfg.webhookUrl;
-      if (gid) gid.value = cfg.adminGroupId;
-      if (fb) fb.value = cfg.fallbackAdminNo;
+      if (wh) wh.value = cfg.webhookUrl || '';
+      if (gid) gid.value = cfg.adminGroupId || '';
+      if (fb) fb.value = cfg.fallbackAdminNo || '';
     }
 
     function simpanKonfigWaAdmin() {
-      muatKonfigWaAdminKeUI();
-      showToast('Pengaturan notifikasi WhatsApp Grup Admin dikunci permanen dan tidak dapat diubah.', 'info');
+      bukaModalSandiPengaturan('save_wa');
     }
 
     async function tesKirimWaGrupAdmin() {
@@ -3565,7 +3697,7 @@
     function applyRoleUI() {
       const isPelanggan = (currentRole === 'pelanggan');
 
-      const adminOnlyNav = ['nav-tab-tarif', 'nav-tab-tagihan', 'nav-tab-rekapan', 'nav-tab-pelanggan'];
+      const adminOnlyNav = ['nav-tab-tarif', 'nav-tab-tagihan', 'nav-tab-rekapan', 'nav-tab-pelanggan', 'nav-tab-pengaturan'];
       adminOnlyNav.forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.toggle('hidden', isPelanggan);
@@ -4206,14 +4338,14 @@
     });
   </script>
 
-  <!-- Google Sheets Apps Script Sync (Real-Time Multi-Device + LockService Anti-Bentrok) -->
+  <!-- Google Sheets Apps Script Sync v31 (Multi-Device PC & HP Real-Time) -->
   <script>
-    const LOCKED_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbz6UOI0pQPlT0JtLgx2TAFgyPCcF-KFnNj28u-xj-OKKmM9c5b-oXfSwSmS2gA-Mah7Sw/exec';
+    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbz6UOI0pQPlT0JtLgx2TAFgyPCcF-KFnNj28u-xj-OKKmM9c5b-oXfSwSmS2gA-Mah7Sw/exec';
     const GSHEET_URL_KEY = 'csm_transporter_gsheet_url_v1';
-    let gsheetApiUrl = LOCKED_GSHEET_URL;
+    let gsheetApiUrl = localStorage.getItem(GSHEET_URL_KEY) || DEFAULT_GSHEET_URL;
     let isPullingFromSheets = false;
     let isPushingToSheets = false;
-    let lastSyncVersion = '';
+    let pendingPush = false;
     let autoSyncTimer = null;
 
     function setGsheetStatus(text, isConnected = false) {
@@ -4226,119 +4358,117 @@
           : 'text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-amber-300 font-semibold';
       }
       if (statusDot) {
-        statusDot.className = isConnected ? 'w-2.5 h-2.5 rounded-full bg-emerald-400' : 'w-2.5 h-2.5 rounded-full bg-amber-400';
+        statusDot.className = isConnected
+          ? 'w-2.5 h-2.5 rounded-full bg-emerald-400'
+          : 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
       }
     }
 
+    function refreshAllViews() {
+      if (typeof renderDatabaseTable === 'function') renderDatabaseTable();
+      if (typeof renderPelangganTable === 'function') renderPelangganTable();
+      if (typeof renderTarifTable === 'function') renderTarifTable();
+      if (typeof renderInvoiceHistoryTable === 'function') renderInvoiceHistoryTable();
+      if (typeof syncDropdowns === 'function') syncDropdowns();
+      if (typeof syncRuteTarifDropdown === 'function') syncRuteTarifDropdown();
+      if (typeof renderDashboard === 'function') renderDashboard();
+      if (typeof renderRekapanBulanan === 'function') renderRekapanBulanan();
+      if (typeof renderPelangganResiList === 'function') renderPelangganResiList();
+      if (typeof renderTrackingResult === 'function') renderTrackingResult();
+    }
+
     function hubungkanGoogleSheetsDariInput() {
-      gsheetApiUrl = LOCKED_GSHEET_URL;
-      localStorage.setItem(GSHEET_URL_KEY, LOCKED_GSHEET_URL);
+      gsheetApiUrl = localStorage.getItem(GSHEET_URL_KEY) || DEFAULT_GSHEET_URL;
+      localStorage.setItem(GSHEET_URL_KEY, gsheetApiUrl);
       pullFromGoogleSheets(true);
     }
 
     function putuskanGoogleSheets() {
-      showToast('Link Google Sheets dikunci permanen dan tidak dapat diputuskan.', 'info');
-    }
-
-    function mergeArrayByKey(localArr, remoteArr, key) {
-      const map = new Map();
-      (Array.isArray(remoteArr) ? remoteArr : []).forEach(item => {
-        if (item && item[key] !== undefined && item[key] !== '') {
-          map.set(String(item[key]), item);
-        }
-      });
-      (Array.isArray(localArr) ? localArr : []).forEach(item => {
-        if (item && item[key] !== undefined && item[key] !== '') {
-          const k = String(item[key]);
-          if (!map.has(k)) {
-            map.set(k, item);
-          }
-        }
-      });
-      return Array.from(map.values());
-    }
-
-    function applySyncedDataToUI() {
-      renderDatabaseTable();
-      renderPelangganTable();
-      renderTarifTable();
-      renderInvoiceHistoryTable();
-      syncDropdowns();
-      syncRuteTarifDropdown();
-      if (typeof renderDashboard === 'function') renderDashboard();
-      if (typeof renderRekapanBulanan === 'function') renderRekapanBulanan();
-      if (typeof renderPelangganResiList === 'function') renderPelangganResiList();
-      if (typeof renderTrackingResult === 'function' && !document.getElementById('tab-tracking')?.classList.contains('hidden')) {
-        renderTrackingResult();
+      if (typeof showToast === 'function') {
+        showToast('Link Google Sheets dikunci permanen dan tidak dapat diputuskan.', 'info');
       }
     }
 
-    async function pullFromGoogleSheets(showNotif = false, silentBackground = false) {
-      gsheetApiUrl = LOCKED_GSHEET_URL;
+    // TARIK DATA (SELALU FRESH, TANPA CACHE)
+    async function pullFromGoogleSheets(showNotif = false) {
       if (isPullingFromSheets || isPushingToSheets) return false;
+      gsheetApiUrl = localStorage.getItem(GSHEET_URL_KEY) || DEFAULT_GSHEET_URL;
 
       try {
         isPullingFromSheets = true;
-        if (!silentBackground) setGsheetStatus('Menarik data...', false);
-        const res = await fetch(gsheetApiUrl + '?action=getAll&_ts=' + Date.now(), {
+        setGsheetStatus('Menarik data...', false);
+
+        const url = `${gsheetApiUrl}?action=getAll&_ts=${Date.now()}`;
+        const res = await fetch(url, {
           method: 'GET',
-          cache: 'no-store'
+          cache: 'no-store',
+          headers: { 'Cache-Control': 'no-cache' }
         });
         const json = await res.json();
         if (!json || !json.ok) throw new Error('Response tidak valid');
 
-        const newVersion = String(json.version || json.updatedAt || '');
-        const hasChanges = !silentBackground || !newVersion || newVersion !== lastSyncVersion;
-
-        if (hasChanges) {
-          if (Array.isArray(json.resi)) {
-            dbResi = json.resi.length > 0 ? mergeArrayByKey(dbResi, json.resi, 'noResi') : dbResi;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(dbResi));
-          }
-          if (Array.isArray(json.invoices)) {
-            invoiceHistory = json.invoices.length > 0 ? mergeArrayByKey(invoiceHistory, json.invoices, 'invNo') : invoiceHistory;
-            localStorage.setItem(INVOICE_HISTORY_KEY, JSON.stringify(invoiceHistory));
-          }
-          if (Array.isArray(json.tarif)) {
-            dbTarif = json.tarif.length > 0 ? mergeArrayByKey(dbTarif, json.tarif, 'id') : dbTarif;
-            localStorage.setItem(TARIF_STORAGE_KEY, JSON.stringify(dbTarif));
-          }
-          if (Array.isArray(json.pelanggan)) {
-            dbPelanggan = json.pelanggan.length > 0 ? mergeArrayByKey(dbPelanggan, json.pelanggan, 'username') : dbPelanggan;
-            localStorage.setItem(PELANGGAN_STORAGE_KEY, JSON.stringify(dbPelanggan));
-          }
-
-          if (newVersion) lastSyncVersion = newVersion;
-          applySyncedDataToUI();
+        if (Array.isArray(json.resi)) {
+          dbResi = json.resi;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(dbResi));
+        }
+        if (Array.isArray(json.invoices)) {
+          invoiceHistory = json.invoices;
+          localStorage.setItem(INVOICE_HISTORY_KEY, JSON.stringify(invoiceHistory));
+        }
+        if (Array.isArray(json.tarif)) {
+          dbTarif = json.tarif;
+          localStorage.setItem(TARIF_STORAGE_KEY, JSON.stringify(dbTarif));
+        }
+        if (Array.isArray(json.pelanggan)) {
+          dbPelanggan = json.pelanggan;
+          localStorage.setItem(PELANGGAN_STORAGE_KEY, JSON.stringify(dbPelanggan));
         }
 
-        const nowTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        setGsheetStatus('Online Sync ' + nowTime, true);
-        if (showNotif) showToast('Data terbaru berhasil disinkronkan dari Google Sheets!');
-        isPullingFromSheets = false;
+        if (typeof selectedNoResi !== 'undefined' && selectedNoResi && !dbResi.some(r => r.noResi === selectedNoResi)) {
+          selectedNoResi = dbResi.length > 0 ? dbResi[0].noResi : '';
+        }
+
+        refreshAllViews();
+        const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        setGsheetStatus(`Sinkron ${jam}`, true);
+        if (showNotif && typeof showToast === 'function') {
+          showToast('Data terbaru berhasil disinkronkan dari Google Sheets!');
+        }
         return true;
       } catch (err) {
-        isPullingFromSheets = false;
-        if (!silentBackground) setGsheetStatus('Gagal Terhubung', false);
-        if (showNotif) showToast('Gagal terhubung ke Google Sheets. Pastikan akses Web App diatur ke Anyone.', 'error');
+        setGsheetStatus('Gagal Terhubung', false);
+        if (showNotif && typeof showToast === 'function') {
+          showToast('Gagal terhubung ke Google Sheets. Periksa internet & akses Web App.', 'error');
+        }
         return false;
+      } finally {
+        isPullingFromSheets = false;
+        if (pendingPush) {
+          pendingPush = false;
+          pushAllToGoogleSheets(false, true);
+        }
       }
     }
 
+    // KIRIM DATA KE GOOGLE SHEETS (ANTREAN AMAN)
     async function pushAllToGoogleSheets(showNotif = false, autoPullAfter = false) {
-      gsheetApiUrl = LOCKED_GSHEET_URL;
-      if (isPullingToSheetsOrLocked()) return false;
+      gsheetApiUrl = localStorage.getItem(GSHEET_URL_KEY) || DEFAULT_GSHEET_URL;
+      if (isPushingToSheets || isPullingFromSheets) {
+        pendingPush = true;
+        return false;
+      }
 
       try {
         isPushingToSheets = true;
         setGsheetStatus('Menyimpan ke Cloud...', false);
+
         const res = await fetch(gsheetApiUrl, {
           method: 'POST',
           cache: 'no-store',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'syncAll',
-            clientTime: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
             resi: dbResi,
             invoices: invoiceHistory,
             tarif: dbTarif,
@@ -4346,110 +4476,87 @@
           })
         });
         const json = await res.json();
-        isPushingToSheets = false;
-
         if (json && json.ok) {
-          // Gunakan data gabungan dari server agar tidak menimpa input PC/HP lain
-          if (Array.isArray(json.resi)) {
-            dbResi = json.resi;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(dbResi));
+          const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          setGsheetStatus(`Tersimpan ${jam}`, true);
+          if (showNotif && typeof showToast === 'function') {
+            showToast('Data berhasil disimpan & disinkronkan ke semua perangkat!');
           }
-          if (Array.isArray(json.invoices)) {
-            invoiceHistory = json.invoices;
-            localStorage.setItem(INVOICE_HISTORY_KEY, JSON.stringify(invoiceHistory));
-          }
-          if (Array.isArray(json.tarif)) {
-            dbTarif = json.tarif;
-            localStorage.setItem(TARIF_STORAGE_KEY, JSON.stringify(dbTarif));
-          }
-          if (Array.isArray(json.pelanggan)) {
-            dbPelanggan = json.pelanggan;
-            localStorage.setItem(PELANGGAN_STORAGE_KEY, JSON.stringify(dbPelanggan));
-          }
-          if (json.version) lastSyncVersion = String(json.version);
-          applySyncedDataToUI();
-
-          const nowTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-          setGsheetStatus('Tersinkron ' + nowTime, true);
-
           if (autoPullAfter) {
-            await pullFromGoogleSheets(false, true);
-            if (showNotif) showToast('Sukses: Data tersinkron ke semua PC & HP!');
-          } else if (showNotif) {
-            showToast('Semua data (Resi, Invoice, Tarif, Pelanggan) berhasil disimpan ke Google Sheets!');
+            setTimeout(() => pullFromGoogleSheets(false), 600);
           }
           return true;
         }
-        return false;
+        throw new Error('Server menolak data');
       } catch (err) {
-        isPushingToSheets = false;
         console.warn('Gagal sync ke Google Sheets:', err);
         setGsheetStatus('Gagal Mengirim', false);
-        if (showNotif) showToast('Gagal mengirim data ke Google Sheets.', 'error');
+        if (showNotif && typeof showToast === 'function') {
+          showToast('Gagal mengirim data ke Google Sheets.', 'error');
+        }
         return false;
+      } finally {
+        isPushingToSheets = false;
       }
     }
 
-    function isPullingToSheetsOrLocked() {
-      return isPullingFromSheets || isPushingToSheets;
+    if (typeof saveDatabase === 'function') {
+      const _origSaveDatabase = saveDatabase;
+      saveDatabase = function() {
+        _origSaveDatabase();
+        pushAllToGoogleSheets(true, true);
+      };
     }
 
-    const _origSaveDatabase = saveDatabase;
-    saveDatabase = function() {
-      _origSaveDatabase();
-      pushAllToGoogleSheets(true, true);
-    };
+    if (typeof saveInvoiceHistory === 'function') {
+      const _origSaveInvoiceHistory = saveInvoiceHistory;
+      saveInvoiceHistory = function() {
+        _origSaveInvoiceHistory();
+        pushAllToGoogleSheets(true, true);
+      };
+    }
 
-    const _origSaveInvoiceHistory = saveInvoiceHistory;
-    saveInvoiceHistory = function() {
-      _origSaveInvoiceHistory();
-      pushAllToGoogleSheets(false, true);
-    };
+    if (typeof saveTarif === 'function') {
+      const _origSaveTarif = saveTarif;
+      saveTarif = function() {
+        _origSaveTarif();
+        pushAllToGoogleSheets(true, true);
+      };
+    }
 
-    const _origSaveTarif = saveTarif;
-    saveTarif = function() {
-      _origSaveTarif();
-      pushAllToGoogleSheets(false, true);
-    };
+    if (typeof savePelanggan === 'function') {
+      const _origSavePelanggan = savePelanggan;
+      savePelanggan = function() {
+        _origSavePelanggan();
+        pushAllToGoogleSheets(true, true);
+      };
+    }
 
-    const _origSavePelanggan = savePelanggan;
-    savePelanggan = function() {
-      _origSavePelanggan();
-      pushAllToGoogleSheets(false, true);
-    };
-
-    // Sinkronisasi otomatis real-time tiap 12 detik + saat kembali ke tab/layar HP/PC
-    function startAutoSyncLoop() {
+    function startAutoSync() {
       if (autoSyncTimer) clearInterval(autoSyncTimer);
       autoSyncTimer = setInterval(() => {
-        if (!document.hidden) {
-          pullFromGoogleSheets(false, true);
+        if (document.visibilityState === 'visible' && !isPushingToSheets) {
+          const activeTag = (document.activeElement?.tagName || '').toUpperCase();
+          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+          pullFromGoogleSheets(false);
         }
-      }, 12000);
+      }, 15000);
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) {
-        pullFromGoogleSheets(false, true);
+      if (document.visibilityState === 'visible') {
+        pullFromGoogleSheets(false);
       }
     });
 
-    window.addEventListener('focus', () => {
-      pullFromGoogleSheets(false, true);
-    });
-
-    window.addEventListener('online', () => {
-      pullFromGoogleSheets(true, false);
-    });
-
     window.addEventListener('DOMContentLoaded', () => {
-      gsheetApiUrl = LOCKED_GSHEET_URL;
-      localStorage.setItem(GSHEET_URL_KEY, LOCKED_GSHEET_URL);
+      gsheetApiUrl = localStorage.getItem(GSHEET_URL_KEY) || DEFAULT_GSHEET_URL;
+      localStorage.setItem(GSHEET_URL_KEY, gsheetApiUrl);
       const inp = document.getElementById('gsheet-url-input');
-      if (inp) inp.value = LOCKED_GSHEET_URL;
-      pullFromGoogleSheets(false, false);
-      startAutoSyncLoop();
+      if (inp) inp.value = gsheetApiUrl;
+      pullFromGoogleSheets(false);
+      startAutoSync();
     });
   </script>
-</body>
+  </body>
 </html>
