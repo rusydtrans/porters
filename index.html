@@ -4206,12 +4206,15 @@
     });
   </script>
 
-  <!-- Google Sheets Apps Script Sync (Terkunci Permanen + Kirim & Tarik Otomatis) -->
+  <!-- Google Sheets Apps Script Sync (Real-Time Multi-Device + LockService Anti-Bentrok) -->
   <script>
     const LOCKED_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbz6UOI0pQPlT0JtLgx2TAFgyPCcF-KFnNj28u-xj-OKKmM9c5b-oXfSwSmS2gA-Mah7Sw/exec';
     const GSHEET_URL_KEY = 'csm_transporter_gsheet_url_v1';
     let gsheetApiUrl = LOCKED_GSHEET_URL;
     let isPullingFromSheets = false;
+    let isPushingToSheets = false;
+    let lastSyncVersion = '';
+    let autoSyncTimer = null;
 
     function setGsheetStatus(text, isConnected = false) {
       const statusText = document.getElementById('gsheet-status-text');
@@ -4237,49 +4240,86 @@
       showToast('Link Google Sheets dikunci permanen dan tidak dapat diputuskan.', 'info');
     }
 
-    async function pullFromGoogleSheets(showNotif = false) {
+    function mergeArrayByKey(localArr, remoteArr, key) {
+      const map = new Map();
+      (Array.isArray(remoteArr) ? remoteArr : []).forEach(item => {
+        if (item && item[key] !== undefined && item[key] !== '') {
+          map.set(String(item[key]), item);
+        }
+      });
+      (Array.isArray(localArr) ? localArr : []).forEach(item => {
+        if (item && item[key] !== undefined && item[key] !== '') {
+          const k = String(item[key]);
+          if (!map.has(k)) {
+            map.set(k, item);
+          }
+        }
+      });
+      return Array.from(map.values());
+    }
+
+    function applySyncedDataToUI() {
+      renderDatabaseTable();
+      renderPelangganTable();
+      renderTarifTable();
+      renderInvoiceHistoryTable();
+      syncDropdowns();
+      syncRuteTarifDropdown();
+      if (typeof renderDashboard === 'function') renderDashboard();
+      if (typeof renderRekapanBulanan === 'function') renderRekapanBulanan();
+      if (typeof renderPelangganResiList === 'function') renderPelangganResiList();
+      if (typeof renderTrackingResult === 'function' && !document.getElementById('tab-tracking')?.classList.contains('hidden')) {
+        renderTrackingResult();
+      }
+    }
+
+    async function pullFromGoogleSheets(showNotif = false, silentBackground = false) {
       gsheetApiUrl = LOCKED_GSHEET_URL;
+      if (isPullingFromSheets || isPushingToSheets) return false;
+
       try {
-        setGsheetStatus('Menarik data...', false);
-        const res = await fetch(gsheetApiUrl + '?action=getAll&t=' + Date.now());
+        isPullingFromSheets = true;
+        if (!silentBackground) setGsheetStatus('Menarik data...', false);
+        const res = await fetch(gsheetApiUrl + '?action=getAll&_ts=' + Date.now(), {
+          method: 'GET',
+          cache: 'no-store'
+        });
         const json = await res.json();
         if (!json || !json.ok) throw new Error('Response tidak valid');
 
-        isPullingFromSheets = true;
-        if (Array.isArray(json.resi) && json.resi.length > 0) {
-          dbResi = json.resi;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(dbResi));
-        }
-        if (Array.isArray(json.invoices) && json.invoices.length > 0) {
-          invoiceHistory = json.invoices;
-          localStorage.setItem(INVOICE_HISTORY_KEY, JSON.stringify(invoiceHistory));
-        }
-        if (Array.isArray(json.tarif) && json.tarif.length > 0) {
-          dbTarif = json.tarif;
-          localStorage.setItem(TARIF_STORAGE_KEY, JSON.stringify(dbTarif));
-        }
-        if (Array.isArray(json.pelanggan) && json.pelanggan.length > 0) {
-          dbPelanggan = json.pelanggan;
-          localStorage.setItem(PELANGGAN_STORAGE_KEY, JSON.stringify(dbPelanggan));
+        const newVersion = String(json.version || json.updatedAt || '');
+        const hasChanges = !silentBackground || !newVersion || newVersion !== lastSyncVersion;
+
+        if (hasChanges) {
+          if (Array.isArray(json.resi)) {
+            dbResi = json.resi.length > 0 ? mergeArrayByKey(dbResi, json.resi, 'noResi') : dbResi;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(dbResi));
+          }
+          if (Array.isArray(json.invoices)) {
+            invoiceHistory = json.invoices.length > 0 ? mergeArrayByKey(invoiceHistory, json.invoices, 'invNo') : invoiceHistory;
+            localStorage.setItem(INVOICE_HISTORY_KEY, JSON.stringify(invoiceHistory));
+          }
+          if (Array.isArray(json.tarif)) {
+            dbTarif = json.tarif.length > 0 ? mergeArrayByKey(dbTarif, json.tarif, 'id') : dbTarif;
+            localStorage.setItem(TARIF_STORAGE_KEY, JSON.stringify(dbTarif));
+          }
+          if (Array.isArray(json.pelanggan)) {
+            dbPelanggan = json.pelanggan.length > 0 ? mergeArrayByKey(dbPelanggan, json.pelanggan, 'username') : dbPelanggan;
+            localStorage.setItem(PELANGGAN_STORAGE_KEY, JSON.stringify(dbPelanggan));
+          }
+
+          if (newVersion) lastSyncVersion = newVersion;
+          applySyncedDataToUI();
         }
 
-        renderDatabaseTable();
-        renderPelangganTable();
-        renderTarifTable();
-        renderInvoiceHistoryTable();
-        syncDropdowns();
-        syncRuteTarifDropdown();
-        if (typeof renderDashboard === 'function') renderDashboard();
-        if (typeof renderRekapanBulanan === 'function') renderRekapanBulanan();
-        if (typeof renderPelangganResiList === 'function') renderPelangganResiList();
+        const nowTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        setGsheetStatus('Online Sync ' + nowTime, true);
+        if (showNotif) showToast('Data terbaru berhasil disinkronkan dari Google Sheets!');
         isPullingFromSheets = false;
-
-        setGsheetStatus('Terhubung: Google Sheets', true);
-        if (showNotif) showToast('Data terbaru berhasil ditarik dari Google Sheets!');
         return true;
       } catch (err) {
         isPullingFromSheets = false;
-        setGsheetStatus('Gagal Terhubung', false);
+        if (!silentBackground) setGsheetStatus('Gagal Terhubung', false);
         if (showNotif) showToast('Gagal terhubung ke Google Sheets. Pastikan akses Web App diatur ke Anyone.', 'error');
         return false;
       }
@@ -4287,15 +4327,18 @@
 
     async function pushAllToGoogleSheets(showNotif = false, autoPullAfter = false) {
       gsheetApiUrl = LOCKED_GSHEET_URL;
-      if (isPullingFromSheets) return false;
+      if (isPullingToSheetsOrLocked()) return false;
 
       try {
-        setGsheetStatus('Mengirim data...', false);
+        isPushingToSheets = true;
+        setGsheetStatus('Menyimpan ke Cloud...', false);
         const res = await fetch(gsheetApiUrl, {
           method: 'POST',
+          cache: 'no-store',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'syncAll',
+            clientTime: new Date().toISOString(),
             resi: dbResi,
             invoices: invoiceHistory,
             tarif: dbTarif,
@@ -4303,11 +4346,35 @@
           })
         });
         const json = await res.json();
+        isPushingToSheets = false;
+
         if (json && json.ok) {
-          setGsheetStatus('Terhubung: Google Sheets', true);
+          // Gunakan data gabungan dari server agar tidak menimpa input PC/HP lain
+          if (Array.isArray(json.resi)) {
+            dbResi = json.resi;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(dbResi));
+          }
+          if (Array.isArray(json.invoices)) {
+            invoiceHistory = json.invoices;
+            localStorage.setItem(INVOICE_HISTORY_KEY, JSON.stringify(invoiceHistory));
+          }
+          if (Array.isArray(json.tarif)) {
+            dbTarif = json.tarif;
+            localStorage.setItem(TARIF_STORAGE_KEY, JSON.stringify(dbTarif));
+          }
+          if (Array.isArray(json.pelanggan)) {
+            dbPelanggan = json.pelanggan;
+            localStorage.setItem(PELANGGAN_STORAGE_KEY, JSON.stringify(dbPelanggan));
+          }
+          if (json.version) lastSyncVersion = String(json.version);
+          applySyncedDataToUI();
+
+          const nowTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          setGsheetStatus('Tersinkron ' + nowTime, true);
+
           if (autoPullAfter) {
-            await pullFromGoogleSheets(false);
-            if (showNotif) showToast('Sukses: Data terkirim & ditarik ulang otomatis dari Google Sheets!');
+            await pullFromGoogleSheets(false, true);
+            if (showNotif) showToast('Sukses: Data tersinkron ke semua PC & HP!');
           } else if (showNotif) {
             showToast('Semua data (Resi, Invoice, Tarif, Pelanggan) berhasil disimpan ke Google Sheets!');
           }
@@ -4315,11 +4382,16 @@
         }
         return false;
       } catch (err) {
+        isPushingToSheets = false;
         console.warn('Gagal sync ke Google Sheets:', err);
         setGsheetStatus('Gagal Mengirim', false);
         if (showNotif) showToast('Gagal mengirim data ke Google Sheets.', 'error');
         return false;
       }
+    }
+
+    function isPullingToSheetsOrLocked() {
+      return isPullingFromSheets || isPushingToSheets;
     }
 
     const _origSaveDatabase = saveDatabase;
@@ -4346,12 +4418,37 @@
       pushAllToGoogleSheets(false, true);
     };
 
+    // Sinkronisasi otomatis real-time tiap 12 detik + saat kembali ke tab/layar HP/PC
+    function startAutoSyncLoop() {
+      if (autoSyncTimer) clearInterval(autoSyncTimer);
+      autoSyncTimer = setInterval(() => {
+        if (!document.hidden) {
+          pullFromGoogleSheets(false, true);
+        }
+      }, 12000);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        pullFromGoogleSheets(false, true);
+      }
+    });
+
+    window.addEventListener('focus', () => {
+      pullFromGoogleSheets(false, true);
+    });
+
+    window.addEventListener('online', () => {
+      pullFromGoogleSheets(true, false);
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
       gsheetApiUrl = LOCKED_GSHEET_URL;
       localStorage.setItem(GSHEET_URL_KEY, LOCKED_GSHEET_URL);
       const inp = document.getElementById('gsheet-url-input');
       if (inp) inp.value = LOCKED_GSHEET_URL;
-      pullFromGoogleSheets(false);
+      pullFromGoogleSheets(false, false);
+      startAutoSyncLoop();
     });
   </script>
 </body>
