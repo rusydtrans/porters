@@ -2,12 +2,12 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PT CITRA SYAKTI MAS TRANSPORTER - Sistem Logistik &amp; Resi v25</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PT CITRA SYAKTI MAS TRANSPORTER - Sistem Logistik &amp; Resi v33-Sync</title>
   <meta name="theme-color" content="#0F172A">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" sizes="512x512" href="assets/logo-csm.png">
-  <link rel="apple-touch-icon" href="assets/logo-csm.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2264%22%20r%3D%2260%22%20fill%3D%22%230F172A%22%20stroke%3D%22%23F59E0B%22%20stroke-width%3D%228%22/%3E%3Ctext%20x%3D%2264%22%20y%3D%2282%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2254%22%20font-weight%3D%22900%22%20font-style%3D%22italic%22%20fill%3D%22%23F59E0B%22%20letter-spacing%3D%22-2%22%3ETR%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2264%22%20r%3D%2260%22%20fill%3D%22%230F172A%22%20stroke%3D%22%23F59E0B%22%20stroke-width%3D%228%22/%3E%3Ctext%20x%3D%2264%22%20y%3D%2282%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2254%22%20font-weight%3D%22900%22%20font-style%3D%22italic%22%20fill%3D%22%23F59E0B%22%20letter-spacing%3D%22-2%22%3ETR%3C/text%3E%3C/svg%3E">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Font: Inter -->
@@ -21,6 +21,39 @@
 
 
   <style>
+
+    /* Optimasi Responsif HP & PC untuk Semua Role */
+    html, body {
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, select {
+      touch-action: manipulation;
+    }
+    .overflow-x-auto, .preview-scroll-wrapper, nav {
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (max-width: 640px) {
+      input[type="text"],
+      input[type="password"],
+      input[type="number"],
+      input[type="url"],
+      input[type="email"],
+      select,
+      textarea {
+        font-size: 16px !important; /* Mencegah auto-zoom di iPhone/Safari */
+      }
+      header .tab-btn {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.75rem;
+      }
+    }
+    @media screen and (max-width: 768px) {
+      .a4-paper {
+        transform-origin: top left;
+      }
+    }
+
     /* Pengaturan Font Global */
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -228,7 +261,7 @@
 
   <!-- Modal Konfirmasi Hapus -->
   <div id="delete-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 border border-slate-200">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-5 sm:p-6 border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center gap-3 mb-3">
         <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-red-600">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -247,7 +280,7 @@
 
   <!-- Modal Sandi Menu Tagihan (Tanpa Petunjuk Sandi) -->
   <div id="tagihan-password-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 border border-slate-200">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-5 sm:p-6 border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center text-amber-400">
@@ -277,7 +310,7 @@
 
   <!-- Modal Sandi Menu Sync & WA -->
   <div id="pengaturan-password-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 border border-slate-200">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-5 sm:p-6 border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center text-amber-400">
@@ -310,8 +343,11 @@
     <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
       <!-- Banner Visual / SVG Emblem TRANSPORTER -->
       <div class="bg-slate-800 px-6 py-7 text-center border-b-4 border-amber-500 relative">
-        <div class="mx-auto w-28 h-28 rounded-2xl bg-white p-2.5 shadow-lg border border-slate-200 flex items-center justify-center">
-          <img src="assets/logo-csm.png" alt="PT Citra Syakti Mas Transporter" class="w-full h-full object-contain">
+<div class="mx-auto w-28 h-28 rounded-full bg-slate-900 border-4 border-amber-400 shadow-2xl flex items-center justify-center" aria-label="Logo TR PT Citra Syakti Mas">
+          <svg viewBox="0 0 128 128" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="64" cy="64" r="60" fill="#0F172A"/>
+            <text x="62" y="84" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="58" font-weight="900" font-style="italic" fill="#F59E0B" letter-spacing="-3">TR</text>
+          </svg>
         </div>
         <p class="text-xs text-slate-300 mt-4">Sistem Manajemen Resi, Tarif, Tagihan &amp; Tracking</p>
       </div>
@@ -340,7 +376,7 @@
 
   <!-- Modal Ubah Sandi Login -->
   <div id="change-password-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 border border-slate-200">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-5 sm:p-6 border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-slate-900 font-black text-base">
@@ -387,7 +423,7 @@
 
   <!-- Modal Admin Login (Tanpa Petunjuk Sandi) -->
   <div id="admin-login-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 border border-slate-200">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-5 sm:p-6 border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-slate-900 font-black text-base">
@@ -423,7 +459,12 @@
       <!-- Baris Atas: Brand & Kontrol Akun -->
       <div class="flex items-center justify-between py-3 border-b border-slate-800/80">
         <div class="flex items-center gap-3">
-          <img src="assets/logo-csm.png" alt="Logo PT Citra Syakti Mas Transporter" class="w-10 h-10 rounded-xl bg-white p-1 object-contain shadow-inner shrink-0">
+          <div class="w-10 h-10 rounded-full bg-slate-900 border-2 border-amber-400 shadow-inner flex items-center justify-center shrink-0" aria-label="Logo TR">
+            <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="30" fill="#0F172A"/>
+              <text x="31" y="42" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="900" font-style="italic" fill="#F59E0B" letter-spacing="-1.5">TR</text>
+            </svg>
+          </div>
           <div>
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none">
               PT CITRA SYAKTI MAS
@@ -434,7 +475,8 @@
         </div>
 
         <!-- Kontrol Akun Kanan -->
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <span id="header-role-badge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40">ADMIN</span>
           <button onclick="bukaModalUbahSandi()" id="btn-ubah-sandi" title="Ubah Sandi" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700">
             <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
             <span class="hidden sm:inline">Ubah Sandi</span>
@@ -3770,6 +3812,18 @@
           btn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-slate-800 text-amber-400 hover:bg-slate-700 border border-slate-700';
         }
       }
+      const roleBadge = document.getElementById('header-role-badge');
+      if (roleBadge) {
+        if (currentRole === 'admin') {
+          roleBadge.textContent = 'ADMIN';
+          roleBadge.className = 'hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+        } else if (currentRole === 'pelanggan') {
+          roleBadge.textContent = (currentDisplayName || 'PELANGGAN').toUpperCase();
+          roleBadge.className = 'hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        } else {
+          roleBadge.className = 'hidden';
+        }
+      }
       applyRoleUI();
       renderDatabaseTable();
     }
@@ -4338,29 +4392,53 @@
     });
   </script>
 
-  <!-- Google Sheets Apps Script Sync v31 (Multi-Device PC & HP Real-Time) -->
+  <!-- Google Sheets Apps Script Sync v33 (Permanent, Multi-Device PC & HP, Smart Retry & Safe Sync) -->
   <script>
+    // URL Google Apps Script Permanen (Terhubung ke Spreadsheet Utama DB_CSM_Transporter)
     const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbz6UOI0pQPlT0JtLgx2TAFgyPCcF-KFnNj28u-xj-OKKmM9c5b-oXfSwSmS2gA-Mah7Sw/exec';
     const GSHEET_URL_KEY = 'csm_transporter_gsheet_url_v1';
+    const GSHEET_DIRTY_KEY = 'csm_transporter_gsheet_dirty_v33';
+    const GSHEET_LAST_SYNC_KEY = 'csm_transporter_gsheet_last_sync_v33';
+
     let gsheetApiUrl = localStorage.getItem(GSHEET_URL_KEY) || DEFAULT_GSHEET_URL;
     let isPullingFromSheets = false;
     let isPushingToSheets = false;
     let pendingPush = false;
+    let pushDebounceTimer = null;
     let autoSyncTimer = null;
+    let retryTimer = null;
 
-    function setGsheetStatus(text, isConnected = false) {
+    function getDirtyFlag() {
+      return localStorage.getItem(GSHEET_DIRTY_KEY) === '1';
+    }
+
+    function setDirtyFlag(val) {
+      if (val) localStorage.setItem(GSHEET_DIRTY_KEY, '1');
+      else localStorage.removeItem(GSHEET_DIRTY_KEY);
+    }
+
+    function setGsheetStatus(text, state = 'syncing') {
+      // state: 'ok' | 'syncing' | 'error' | 'offline'
       const statusText = document.getElementById('gsheet-status-text');
       const statusDot = document.getElementById('gsheet-status-dot');
       if (statusText) {
         statusText.textContent = text;
-        statusText.className = isConnected
-          ? 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 font-semibold border border-emerald-700'
-          : 'text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-amber-300 font-semibold';
+        if (state === 'ok') {
+          statusText.className = 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 font-semibold border border-emerald-700';
+        } else if (state === 'error' || state === 'offline') {
+          statusText.className = 'text-[11px] px-2 py-0.5 rounded-full bg-red-950 text-red-300 font-semibold border border-red-700';
+        } else {
+          statusText.className = 'text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-amber-300 font-semibold';
+        }
       }
       if (statusDot) {
-        statusDot.className = isConnected
-          ? 'w-2.5 h-2.5 rounded-full bg-emerald-400'
-          : 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+        if (state === 'ok') {
+          statusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+        } else if (state === 'error' || state === 'offline') {
+          statusDot.className = 'w-2.5 h-2.5 rounded-full bg-red-500';
+        } else {
+          statusDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+        }
       }
     }
 
@@ -4378,8 +4456,13 @@
     }
 
     function hubungkanGoogleSheetsDariInput() {
-      gsheetApiUrl = localStorage.getItem(GSHEET_URL_KEY) || DEFAULT_GSHEET_URL;
-      localStorage.setItem(GSHEET_URL_KEY, gsheetApiUrl);
+      const inp = document.getElementById('gsheet-url-input');
+      if (inp && inp.value.trim()) {
+        gsheetApiUrl = inp.value.trim();
+        localStorage.setItem(GSHEET_URL_KEY, gsheetApiUrl);
+      } else {
+        gsheetApiUrl = localStorage.getItem(GSHEET_URL_KEY) || DEFAULT_GSHEET_URL;
+      }
       pullFromGoogleSheets(true);
     }
 
@@ -4389,69 +4472,166 @@
       }
     }
 
-    // TARIK DATA (SELALU FRESH, TANPA CACHE)
-    async function pullFromGoogleSheets(showNotif = false) {
+    function getSignature(obj) {
+      try {
+        return JSON.stringify({
+          r: (obj.resi || []).length,
+          i: (obj.invoices || []).length,
+          t: (obj.tarif || []).length,
+          p: (obj.pelanggan || []).length,
+          topR: (obj.resi && obj.resi[0] ? obj.resi[0].noResi : ''),
+          topI: (obj.invoices && obj.invoices[0] ? obj.invoices[0].invNo : ''),
+          body: JSON.stringify(obj)
+        });
+      } catch (e) {
+        return String(Date.now());
+      }
+    }
+
+    // Fetch helper dengan timeout agar tidak hang di jaringan HP yang lambat
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+      const controller = new AbortController();
+      const id = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(id);
+      }
+    }
+
+    // =========================================================================
+    // TARIK DATA DARI GOOGLE SHEETS (AMAN, TANPA CACHE, TIDAK MENIMPA EDIT LOKAL)
+    // =========================================================================
+    async function pullFromGoogleSheets(showNotif = false, forceOverwrite = false) {
+      if (!navigator.onLine) {
+        setGsheetStatus('Offline (Menunggu sinyal)', 'offline');
+        return false;
+      }
       if (isPullingFromSheets || isPushingToSheets) return false;
+
+      // Jika ada perubahan lokal yang belum terkirim & bukan tarik paksa, kirim dulu ke cloud!
+      if (!forceOverwrite && getDirtyFlag()) {
+        return await pushAllToGoogleSheets(false, true);
+      }
+
       gsheetApiUrl = localStorage.getItem(GSHEET_URL_KEY) || DEFAULT_GSHEET_URL;
 
       try {
         isPullingFromSheets = true;
-        setGsheetStatus('Menarik data...', false);
+        setGsheetStatus('Menarik data...', 'syncing');
 
-        const url = `${gsheetApiUrl}?action=getAll&_ts=${Date.now()}`;
-        const res = await fetch(url, {
+        const url = `${gsheetApiUrl}?action=getAll&_ts=${Date.now()}&r=${Math.random().toString(36).slice(2, 8)}`;
+        const res = await fetchWithTimeout(url, {
           method: 'GET',
-          cache: 'no-store',
-          headers: { 'Cache-Control': 'no-cache' }
-        });
-        const json = await res.json();
-        if (!json || !json.ok) throw new Error('Response tidak valid');
+          cache: 'no-store'
+        }, 15000);
 
+        const json = await res.json();
+        if (!json || !json.ok) throw new Error(json && json.error ? json.error : 'Response tidak valid');
+
+        const beforeSig = getSignature({
+          resi: dbResi,
+          invoices: invoiceHistory,
+          tarif: dbTarif,
+          pelanggan: dbPelanggan
+        });
+
+        let changed = false;
         if (Array.isArray(json.resi)) {
           dbResi = json.resi;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(dbResi));
+          changed = true;
         }
         if (Array.isArray(json.invoices)) {
           invoiceHistory = json.invoices;
           localStorage.setItem(INVOICE_HISTORY_KEY, JSON.stringify(invoiceHistory));
+          changed = true;
         }
         if (Array.isArray(json.tarif)) {
           dbTarif = json.tarif;
           localStorage.setItem(TARIF_STORAGE_KEY, JSON.stringify(dbTarif));
+          changed = true;
         }
         if (Array.isArray(json.pelanggan)) {
           dbPelanggan = json.pelanggan;
           localStorage.setItem(PELANGGAN_STORAGE_KEY, JSON.stringify(dbPelanggan));
+          changed = true;
         }
+
+        const afterSig = getSignature({
+          resi: dbResi,
+          invoices: invoiceHistory,
+          tarif: dbTarif,
+          pelanggan: dbPelanggan
+        });
 
         if (typeof selectedNoResi !== 'undefined' && selectedNoResi && !dbResi.some(r => r.noResi === selectedNoResi)) {
           selectedNoResi = dbResi.length > 0 ? dbResi[0].noResi : '';
         }
 
-        refreshAllViews();
+        // Hanya render ulang UI jika memang ada perubahan data (mencegah layar berkedip di HP)
+        if (changed && (beforeSig !== afterSig || showNotif)) {
+          refreshAllViews();
+        }
+
         const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        setGsheetStatus(`Sinkron ${jam}`, true);
+        localStorage.setItem(GSHEET_LAST_SYNC_KEY, jam);
+        setGsheetStatus(`Sinkron ${jam}`, 'ok');
+
         if (showNotif && typeof showToast === 'function') {
           showToast('Data terbaru berhasil disinkronkan dari Google Sheets!');
         }
         return true;
       } catch (err) {
-        setGsheetStatus('Gagal Terhubung', false);
+        console.warn('Pull gagal:', err);
+        setGsheetStatus('Gagal Tarik (Auto-Retry)', 'error');
+        scheduleRetry();
         if (showNotif && typeof showToast === 'function') {
-          showToast('Gagal terhubung ke Google Sheets. Periksa internet & akses Web App.', 'error');
+          showToast('Gagal terhubung ke Google Sheets. Periksa internet & pastikan Web App akses "Anyone".', 'error');
         }
         return false;
       } finally {
         isPullingFromSheets = false;
         if (pendingPush) {
           pendingPush = false;
-          pushAllToGoogleSheets(false, true);
+          schedulePush(false, true);
         }
       }
     }
 
-    // KIRIM DATA KE GOOGLE SHEETS (ANTREAN AMAN)
+    // =========================================================================
+    // KIRIM DATA KE GOOGLE SHEETS (ANTREAN AMAN + AUTO-RETRY SAAT OFFLINE)
+    // =========================================================================
+    function schedulePush(showNotif = false, autoPullAfter = false) {
+      setDirtyFlag(true);
+      if (pushDebounceTimer) clearTimeout(pushDebounceTimer);
+      pushDebounceTimer = setTimeout(() => {
+        pushAllToGoogleSheets(showNotif, autoPullAfter);
+      }, 300);
+    }
+
+    function scheduleRetry() {
+      if (retryTimer) clearTimeout(retryTimer);
+      retryTimer = setTimeout(() => {
+        if (!navigator.onLine) return;
+        if (getDirtyFlag()) {
+          pushAllToGoogleSheets(false, true);
+        } else {
+          pullFromGoogleSheets(false);
+        }
+      }, 6000);
+    }
+
     async function pushAllToGoogleSheets(showNotif = false, autoPullAfter = false) {
+      setDirtyFlag(true);
+      if (!navigator.onLine) {
+        setGsheetStatus('Offline — Tersimpan di perangkat', 'offline');
+        if (showNotif && typeof showToast === 'function') {
+          showToast('Koneksi offline. Data disimpan sementara & otomatis disinkronkan saat online.', 'info');
+        }
+        return false;
+      }
+
       gsheetApiUrl = localStorage.getItem(GSHEET_URL_KEY) || DEFAULT_GSHEET_URL;
       if (isPushingToSheets || isPullingFromSheets) {
         pendingPush = true;
@@ -4460,51 +4640,63 @@
 
       try {
         isPushingToSheets = true;
-        setGsheetStatus('Menyimpan ke Cloud...', false);
+        setGsheetStatus('Menyimpan ke Cloud...', 'syncing');
 
-        const res = await fetch(gsheetApiUrl, {
+        const payload = JSON.stringify({
+          action: 'syncAll',
+          updatedAt: new Date().toISOString(),
+          device: /Mobi|Android/i.test(navigator.userAgent) ? 'HP' : 'PC',
+          resi: dbResi,
+          invoices: invoiceHistory,
+          tarif: dbTarif,
+          pelanggan: dbPelanggan
+        });
+
+        const res = await fetchWithTimeout(gsheetApiUrl, {
           method: 'POST',
           cache: 'no-store',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'syncAll',
-            updatedAt: new Date().toISOString(),
-            resi: dbResi,
-            invoices: invoiceHistory,
-            tarif: dbTarif,
-            pelanggan: dbPelanggan
-          })
-        });
+          body: payload
+        }, 20000);
+
         const json = await res.json();
         if (json && json.ok) {
+          setDirtyFlag(false);
           const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-          setGsheetStatus(`Tersimpan ${jam}`, true);
+          localStorage.setItem(GSHEET_LAST_SYNC_KEY, jam);
+          setGsheetStatus(`Tersimpan ${jam}`, 'ok');
           if (showNotif && typeof showToast === 'function') {
-            showToast('Data berhasil disimpan & disinkronkan ke semua perangkat!');
+            showToast('Data berhasil disimpan & disinkronkan ke semua PC & HP!');
           }
           if (autoPullAfter) {
-            setTimeout(() => pullFromGoogleSheets(false), 600);
+            setTimeout(() => pullFromGoogleSheets(false), 1200);
           }
           return true;
         }
-        throw new Error('Server menolak data');
+        throw new Error(json && json.error ? json.error : 'Server menolak data');
       } catch (err) {
         console.warn('Gagal sync ke Google Sheets:', err);
-        setGsheetStatus('Gagal Mengirim', false);
+        setGsheetStatus('Antre Sync (Auto-Retry)', 'error');
+        scheduleRetry();
         if (showNotif && typeof showToast === 'function') {
-          showToast('Gagal mengirim data ke Google Sheets.', 'error');
+          showToast('Belum terkirim ke cloud. Sistem akan otomatis mencoba lagi.', 'error');
         }
         return false;
       } finally {
         isPushingToSheets = false;
+        if (pendingPush) {
+          pendingPush = false;
+          schedulePush(false, true);
+        }
       }
     }
 
+    // Hook otomatis ke semua fungsi simpan (Resi, Invoice, Tarif, Pelanggan)
     if (typeof saveDatabase === 'function') {
       const _origSaveDatabase = saveDatabase;
       saveDatabase = function() {
         _origSaveDatabase();
-        pushAllToGoogleSheets(true, true);
+        schedulePush(true, true);
       };
     }
 
@@ -4512,7 +4704,7 @@
       const _origSaveInvoiceHistory = saveInvoiceHistory;
       saveInvoiceHistory = function() {
         _origSaveInvoiceHistory();
-        pushAllToGoogleSheets(true, true);
+        schedulePush(true, true);
       };
     }
 
@@ -4520,7 +4712,7 @@
       const _origSaveTarif = saveTarif;
       saveTarif = function() {
         _origSaveTarif();
-        pushAllToGoogleSheets(true, true);
+        schedulePush(true, true);
       };
     }
 
@@ -4528,24 +4720,54 @@
       const _origSavePelanggan = savePelanggan;
       savePelanggan = function() {
         _origSavePelanggan();
-        pushAllToGoogleSheets(true, true);
+        schedulePush(true, true);
       };
     }
 
+    // Auto-sync setiap 10 detik saat tab aktif & tidak sedang mengetik di form
     function startAutoSync() {
       if (autoSyncTimer) clearInterval(autoSyncTimer);
       autoSyncTimer = setInterval(() => {
-        if (document.visibilityState === 'visible' && !isPushingToSheets) {
-          const activeTag = (document.activeElement?.tagName || '').toUpperCase();
-          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+        if (document.visibilityState !== 'visible') return;
+        if (!navigator.onLine) return;
+        if (isPushingToSheets || isPullingFromSheets) return;
+        const activeTag = (document.activeElement?.tagName || '').toUpperCase();
+        if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+        if (getDirtyFlag()) {
+          pushAllToGoogleSheets(false, true);
+        } else {
           pullFromGoogleSheets(false);
         }
-      }, 15000);
+      }, 10000);
     }
 
+    // Sinkron otomatis saat tab HP/PC dibuka kembali
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
-        pullFromGoogleSheets(false);
+        if (getDirtyFlag()) pushAllToGoogleSheets(false, true);
+        else pullFromGoogleSheets(false);
+      }
+    });
+
+    // Sinkron otomatis saat koneksi internet HP/PC kembali online
+    window.addEventListener('online', () => {
+      setGsheetStatus('Online — Menyinkronkan...', 'syncing');
+      if (getDirtyFlag()) pushAllToGoogleSheets(true, true);
+      else pullFromGoogleSheets(false);
+    });
+
+    window.addEventListener('offline', () => {
+      setGsheetStatus('Offline (Auto-sync saat online)', 'offline');
+    });
+
+    // Sinkron antar tab di browser yang sama
+    window.addEventListener('storage', (e) => {
+      if ([STORAGE_KEY, INVOICE_HISTORY_KEY, TARIF_STORAGE_KEY, PELANGGAN_STORAGE_KEY].includes(e.key)) {
+        if (typeof loadDatabase === 'function') loadDatabase();
+        if (typeof loadInvoiceHistory === 'function') loadInvoiceHistory();
+        if (typeof loadTarif === 'function') loadTarif();
+        if (typeof loadPelanggan === 'function') loadPelanggan();
+        refreshAllViews();
       }
     });
 
@@ -4554,7 +4776,11 @@
       localStorage.setItem(GSHEET_URL_KEY, gsheetApiUrl);
       const inp = document.getElementById('gsheet-url-input');
       if (inp) inp.value = gsheetApiUrl;
-      pullFromGoogleSheets(false);
+      if (getDirtyFlag()) {
+        pushAllToGoogleSheets(false, true);
+      } else {
+        pullFromGoogleSheets(false);
+      }
       startAutoSync();
     });
   </script>
